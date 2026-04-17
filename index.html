@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student App</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #eef2f3;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    .container {
+      background: white;
+      width: 350px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px gray;
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    #list {
+      margin-top: 15px;
+      text-align: left;
+    }
+
+    li {
+      background: #f9f9f9;
+      margin: 5px;
+      padding: 8px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Student Management</h2>
+
+  <input type="text" id="name" placeholder="Enter Name"><br>
+  <input type="text" id="email" placeholder="Enter Email"><br>
+
+  <button onclick="addStudent()">Add</button>
+  <button onclick="getStudents()">View</button>
+
+  <ul id="list"></ul>
+</div>
+
+<script>
+async function addStudent() {
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+
+  await fetch('http://localhost:3000/addUser', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, email })
+  });
+
+  alert("Student Added!");
+}
+
+async function getStudents() {
+  const res = await fetch('http://localhost:3000/getUsers');
+  const data = await res.json();
+
+  let output = "";
+  data.forEach(s => {
+    output += `<li>${s.name} - ${s.email}</li>`;
+  });
+
+  document.getElementById('list').innerHTML = output;
+}
+</script>
+
+</body>
+</html>
